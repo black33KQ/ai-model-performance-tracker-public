@@ -1,13 +1,2382 @@
 {
   "schema_version": "1.0",
+  "assessment_date": "2026-11-06",
+  "scored_database": {
+    "models": 44,
+    "benchmarks": 59,
+    "records": 1329
+  },
+  "rules": {
+    "legacy_category": "仅作看板导航，不是正式能力分类",
+    "trust_grade": "A/B/C/D 为定性等级；A-/B+ 等是辅助刻度，不是统计分数",
+    "review_verdict": "Epoch Verified / Flawed / Not enough info 与本项目 trust_grade 分开",
+    "data_status": [
+      "scored_in_db",
+      "metadata_only",
+      "watchlist_metadata_only"
+    ],
+    "metric_direction": "默认 higher_is_better；低值更优的成本/耗时指标必须显式改为 lower_is_better",
+    "benchmark_maxing": "污染证据、针对性优化脆弱性、选择性提交与排名稳健性必须单列；risk != confirmed contamination"
+  },
   "entries": [
     {
-      "bench_id": "demo-code",
-      "metric_direction": "higher_is_better"
+      "bench_id": "artificial_analysis",
+      "name": "Artificial Analysis Intelligence Index v5.0.1",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "capability_domains": [
+        "综合推理",
+        "知识与事实可靠性",
+        "软件工程",
+        "Agent与工具使用",
+        "专业知识工作",
+        "科学推理"
+      ],
+      "evaluation_type": "composite",
+      "method_summary": "9 个组成评测、4 个等权领域；约 60% 指标来自私有/留出任务",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "component_evaluations": 9
+      },
+      "limitations": [
+        "综合指数，不是单项 Agent 测试",
+        "Terminal-Bench 4.0.0 组成项有 Flawed 审查"
+      ],
+      "component_metric_views": [
+        "aa_briefcase",
+        "aa_automationbench",
+        "aa_frontiercode2",
+        "aa_terminalbench4",
+        "aa_hle_diamond",
+        "aa_gdp_pdf",
+        "aa_terminalbench_science",
+        "aa_critpt_v2",
+        "aa_omniscience_accuracy",
+        "aa_omniscience_nonhallucination"
+      ],
+      "robustness_audit": {
+        "exposure": "混合组成项",
+        "benchmark_maxing_vulnerability": "medium",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "组成题目具有不同开放程度，应下钻评审；榜单综合成绩不能证明每一分项防污染",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
     },
     {
-      "bench_id": "demo-reasoning",
-      "metric_direction": "higher_is_better"
+      "bench_id": "livebench_2",
+      "name": "LiveBench 2.0",
+      "source": "LiveBench",
+      "source_url": "https://livebench.ai/v1/",
+      "capability_domains": [
+        "长程Agent",
+        "编码",
+        "设计",
+        "浏览器",
+        "数据分析",
+        "研究",
+        "推理"
+      ],
+      "evaluation_type": "objective_tasks",
+      "method_summary": "23 个任务、7 个类别；官方权重 Long Agentic 2.0、Coding/Design 1.5、其余 1.0",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "tasks": 23,
+        "categories": 7
+      },
+      "limitations": [
+        "任务总量有限",
+        "并非所有类别都等同完整 Agent 工作流"
+      ],
+      "subboards": [
+        {
+          "id": "long_agentic",
+          "name": "Long Agentic",
+          "official_weight": 2,
+          "domains": [
+            "长程Agent",
+            "多步骤工作流"
+          ]
+        },
+        {
+          "id": "coding",
+          "name": "Coding",
+          "official_weight": 1.5,
+          "domains": [
+            "代码实现",
+            "代码理解"
+          ]
+        },
+        {
+          "id": "design",
+          "name": "Design",
+          "official_weight": 1.5,
+          "domains": [
+            "视觉设计",
+            "交互与产物"
+          ]
+        },
+        {
+          "id": "browser",
+          "name": "Browser",
+          "official_weight": 1,
+          "domains": [
+            "浏览器操作",
+            "网页检索"
+          ]
+        },
+        {
+          "id": "data_analysis",
+          "name": "Data Analysis",
+          "official_weight": 1,
+          "domains": [
+            "数据分析",
+            "代码工具"
+          ]
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "official_weight": 1,
+          "domains": [
+            "研究",
+            "证据整合"
+          ]
+        },
+        {
+          "id": "reasoning",
+          "name": "Reasoning",
+          "official_weight": 1,
+          "domains": [
+            "逻辑与推理"
+          ]
+        }
+      ],
+      "robustness_audit": {
+        "exposure": "定期更新/部分开放",
+        "benchmark_maxing_vulnerability": "medium",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "动态更新降低死记旧题风险，但不能证明所有题目不在训练数据中",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "ai_coding_daily",
+      "name": "AI Coding Daily",
+      "source": "Independent",
+      "source_url": "https://aicodingdaily.com/leaderboard",
+      "capability_domains": [
+        "全栈开发",
+        "代码修复",
+        "Debug",
+        "边界条件",
+        "多语言工程"
+      ],
+      "evaluation_type": "practical_task",
+      "method_summary": "27 prompts、7 个项目、约 2,076 次运行；70 分制",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "prompts": 27,
+        "projects": 7,
+        "runs": 2076
+      },
+      "limitations": [
+        "题量与项目覆盖有限",
+        "任务设计依赖单一维护者"
+      ],
+      "robustness_audit": {
+        "exposure": "小型重复工程任务集",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "27 prompts/7 项目，长期公开排行榜下过拟合风险需查；无实锤",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "bug_hunt_bench",
+      "name": "Bug Hunt Bench",
+      "source": "Product Compass",
+      "source_url": "https://bughunt.productcompass.pm/",
+      "capability_domains": [
+        "仓库级Debug",
+        "回归修复",
+        "多文件修改",
+        "测试验证"
+      ],
+      "evaluation_type": "planted_bug",
+      "method_summary": "105 个植入 Bug、两套仓库、49 个模型、308 次运行",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "bugs": 105,
+        "repositories": 2,
+        "models": 49,
+        "runs": 308
+      },
+      "limitations": [
+        "只有两个仓库",
+        "植入 Bug 不等同真实 issue 分布"
+      ],
+      "robustness_audit": {
+        "exposure": "植入缺陷的固定仓库集",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "有限仓库和题目可被针对性优化；并非实锤",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_of_bias",
+      "name": "Arena of Bias",
+      "source": "Community",
+      "source_url": "https://arenaofbias.icu/",
+      "capability_domains": [
+        "3D建模偏好",
+        "文学创作偏好",
+        "静态网页偏好"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "社区偏好 Elo；全局数据并含三个分区 standings",
+      "trust_grade": "B-",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "votes": 39031,
+        "voters": 1232,
+        "tasks": 136,
+        "entries": 293
+      },
+      "limitations": [
+        "全局结果混合多个任务域",
+        "低票数/临时配置区间较宽"
+      ],
+      "subboards": [
+        "3D 建模",
+        "文学创作",
+        "静态网页"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      },
+      "subdivisions": [
+        "arena_of_bias_modeling",
+        "arena_of_bias_literature",
+        "arena_of_bias_webdesign"
+      ]
+    },
+    {
+      "bench_id": "shishan_gp",
+      "name": "Shishan GP",
+      "source": "Community",
+      "source_url": "https://shishan.hellomeng.com/standings/",
+      "capability_domains": [
+        "策略对战",
+        "压力情境",
+        "状态机",
+        "故障恢复"
+      ],
+      "evaluation_type": "tournament",
+      "method_summary": "2026 秋季赛 W/D/L 积分，仅作赛事记录；不是模型逐题能力分",
+      "trust_grade": "D",
+      "priority": "low",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [
+        "娱乐/赛制型数据，不作严肃能力排名",
+        "积分取决于赛程对手与题目配置，不能视为个人软件工程能力",
+        "与逐题历史加权评分须完全分离"
+      ],
+      "robustness_audit": {
+        "exposure": "题面公开/反复使用",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "low",
+        "contamination_evidence": "not_established",
+        "rationale": "题目目录、历史通过率公开，重复面对相同缺陷；未见定向训练证据",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      },
+      "metric_use": "tournament_only_not_capability_score"
+    },
+    {
+      "bench_id": "nao_logic",
+      "name": "NAO Logic",
+      "source": "Independent",
+      "source_url": "https://llm2014.github.io/llm_benchmark/",
+      "capability_domains": [
+        "逻辑推理",
+        "搜索",
+        "数理谜题",
+        "成本与耗时"
+      ],
+      "evaluation_type": "private_rolling",
+      "method_summary": "私有滚动题库，报告中位数/峰值",
+      "trust_grade": "C+",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [
+        "外部不可复现",
+        "偏谜题能力，不代表通用推理"
+      ],
+      "robustness_audit": {
+        "exposure": "私有滚动题库",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "题库私有、滚动有助降低直接背题，但不能据此证明无污染",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "nao_code_v3",
+      "name": "NAO Code_v3",
+      "source": "Independent",
+      "source_url": "https://llm2014.github.io/llm_benchmark/",
+      "capability_domains": [
+        "小型应用开发",
+        "移动端与服务端",
+        "动画",
+        "数据处理",
+        "Metal/GPU",
+        "科学计算",
+        "Rust",
+        "Debug"
+      ],
+      "evaluation_type": "task_percentile",
+      "method_summary": "固定H/J/K共同实测；官方等级顺序，同级扣分越少越好；按项目排名再平均百分位",
+      "trust_grade": "C+",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "task_families": 8
+      },
+      "limitations": [
+        "只有H/J/K三个项目纳入预算，非完整八项目能力",
+        "Pass是前代达标、本模型未测；Skip/Pending也是缺测",
+        "固定11模型共同题集，不能代表其余模型",
+        "人民币费用不计入质量分；不同CLI保留标记"
+      ],
+      "subboards": [
+        "小型模型/应用构建",
+        "iOS 与服务端联动",
+        "动画/视觉效果",
+        "数据处理",
+        "Metal/GPU",
+        "科学计算",
+        "Rust 应用",
+        "Debug/修复"
+      ],
+      "robustness_audit": {
+        "exposure": "私有滚动工程任务",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "私有任务可降低直接背题，但复用与 Harness 适配仍有风险",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "epoch_eci",
+      "name": "General ECI",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "软件工程",
+        "数学与科学",
+        "Agent",
+        "长上下文",
+        "多模态",
+        "知识与推理"
+      ],
+      "evaluation_type": "irt_composite",
+      "method_summary": "General ECI 纳入 58 个基准，以 IRT 校准能力；best-of-settings",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "Epoch自建指数",
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "included_benchmarks": 58,
+        "registry_benchmarks": 97,
+        "page_results": 237,
+        "csv_unique_models": 253,
+        "project_matched_models": 33
+      },
+      "limitations": [
+        "best-of-settings 是能力上限，不是默认设置日常表现",
+        "CSV 253 唯一模型行与网页 237 结果待核对"
+      ],
+      "robustness_audit": {
+        "exposure": "58项混合组成",
+        "benchmark_maxing_vulnerability": "medium",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "组成项开放程度差异大；best-of-settings 另有选择优势",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "deepswe",
+      "name": "DeepSWE v1.1",
+      "source": "DataCurve / Epoch review",
+      "source_url": "https://epoch.ai/benchmarks",
+      "capability_domains": [
+        "长程仓库级软件工程",
+        "跨文件修改",
+        "工具使用",
+        "测试执行"
+      ],
+      "evaluation_type": "repository_agent",
+      "method_summary": "113 个任务的容器化 SWE 评测",
+      "trust_grade": "C",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": "Flawed",
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [
+        "Epoch AI 指出 23/113 个任务存在评分缺陷"
+      ],
+      "robustness_audit": {
+        "exposure": "相对固定的工程任务",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "固定任务存在针对性适配风险；Flawed 的评分问题与污染风险分开",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_agent_overall",
+      "name": "Arena Agent Overall",
+      "source": "Arena",
+      "source_url": "https://arena.ai/leaderboard/agent",
+      "capability_domains": [
+        "真实任务完成",
+        "用户满意度",
+        "可控性",
+        "终端恢复",
+        "工具可靠性"
+      ],
+      "evaluation_type": "observational_sessions",
+      "method_summary": "真实会话五信号 Net Improvement；约 275 万 sessions、58 个模型",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "sessions": 2750000,
+        "models": 58
+      },
+      "limitations": [
+        "任务分布非随机",
+        "不是固定任务集 pass rate",
+        "2026-11-07：显式aria-label恢复带符号Net Improvement；保留官方名次/区间。它是相对基线的信号效应，不是任务成功率；公开两位小数可能并列。"
+      ],
+      "robustness_audit": {
+        "exposure": "真实用户会话",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "medium",
+        "contamination_evidence": "not_established",
+        "rationale": "非固定题集，训练泄露面与受控基准不同；会话分布和配置选择偏差",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_agent_code",
+      "name": "Arena Agent Code",
+      "source": "Arena",
+      "source_url": "https://arena.ai/leaderboard/agent",
+      "capability_domains": [
+        "真实编码Agent",
+        "终端与工具操作",
+        "代码任务完成"
+      ],
+      "evaluation_type": "observational_sessions",
+      "method_summary": "Arena Agent 的 Code 会话切片",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_agent_overall",
+      "stats": null,
+      "limitations": [
+        "与 Overall 存在样本重叠",
+        "不是固定题集",
+        "2026-11-07：显式aria-label恢复带符号Net Improvement；保留官方名次/区间。它是相对基线的信号效应，不是任务成功率；公开两位小数可能并列。"
+      ],
+      "robustness_audit": {
+        "exposure": "真实用户会话切片",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "medium",
+        "contamination_evidence": "not_established",
+        "rationale": "与总体榜共享数据，需分开模型版本与 Harness",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_agent_work",
+      "name": "Arena Agent Work",
+      "source": "Arena",
+      "source_url": "https://arena.ai/leaderboard/agent",
+      "capability_domains": [
+        "办公Agent",
+        "浏览器与文件操作",
+        "多步骤工作流"
+      ],
+      "evaluation_type": "observational_sessions",
+      "method_summary": "Arena Agent 的 Work 会话切片",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_agent_overall",
+      "stats": null,
+      "limitations": [
+        "与 Overall 存在样本重叠",
+        "不是固定题集",
+        "2026-11-07：显式aria-label恢复带符号Net Improvement；保留官方名次/区间。它是相对基线的信号效应，不是任务成功率；公开两位小数可能并列。"
+      ],
+      "robustness_audit": {
+        "exposure": "真实用户会话切片",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "medium",
+        "contamination_evidence": "not_established",
+        "rationale": "与总体榜共享数据，需分开模型版本与 Harness",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_code_webdev",
+      "name": "Arena Code-WebDev Overall",
+      "source": "Arena",
+      "source_url": "https://arena.ai/leaderboard/code/webdev",
+      "capability_domains": [
+        "Web前端",
+        "全栈应用",
+        "视觉与交互偏好"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "大规模人类 pairwise 投票 Elo；约 952,039 votes、153 models",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "votes": 952039,
+        "models": 153
+      },
+      "limitations": [
+        "偏好不等于正确性/可维护性/安全性"
+      ],
+      "child_slices": [
+        "arena_code_webdev_frontend",
+        "arena_code_webdev_fullstack",
+        "arena_code_webdev_html",
+        "arena_code_webdev_react"
+      ],
+      "robustness_audit": {
+        "exposure": "动态用户提交任务",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "elevated",
+        "contamination_evidence": "not_established",
+        "rationale": "固定题记忆风险较低；选择性提交模型版本和人类偏好存在排序偏差",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_frontiercode2",
+      "name": "AA FrontierCode 2.0",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "capability_domains": [
+        "代码实现",
+        "复杂工程任务",
+        "测试与可合并性"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "132 tasks、3 attempts、LLM judge；不是 ECI FrontierCode 1.1",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "标准化工程任务",
+        "benchmark_maxing_vulnerability": "medium",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "Harness/Prompt 与针对性调试会影响可比性",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_terminalbench4",
+      "name": "AA Terminal-Bench 4.0",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+      "capability_domains": [
+        "终端命令",
+        "环境操作",
+        "工具调用"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "66 tasks；Epoch AI review Flawed，30/66 tasks 存在缺陷",
+      "trust_grade": "C",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "Flawed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "标准化固定任务",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "存在独立审查的评分漏洞，但这不等于已证实训练污染",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_itbench",
+      "name": "AA ITBench-SRE",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/itbench-aa",
+      "capability_domains": [
+        "Kubernetes",
+        "SRE故障诊断",
+        "根因分析"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "59 个场景；重复运行；运维专项",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_enterprise_ops",
+      "name": "AA Enterprise Ops Gym",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa",
+      "capability_domains": [
+        "企业流程Agent",
+        "MCP工具使用",
+        "数据库状态验证"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "1,117 tasks、8 domains、3 repeats；SQL 最终状态验证",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_automationbench",
+      "name": "AA AutomationBench",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "capability_domains": [
+        "SaaS自动化",
+        "REST API",
+        "护栏遵循"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "657 tasks；单次运行；状态验证",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_3d",
+      "name": "AA-3D",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/aa-3d",
+      "capability_domains": [
+        "交互式3D场景",
+        "空间布局",
+        "视觉表达"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "55 tasks、7 domains；盲测人类 Elo；Three.js 交互产物",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_code2video",
+      "name": "AA Code2Video",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/code2video-aa",
+      "capability_domains": [
+        "代码生成视频",
+        "动效",
+        "镜头与视觉表达"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "114 briefs；每项单次生成；Gemini judge",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_hle_diamond",
+      "name": "AA HLE-Diamond",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/hle-diamond",
+      "capability_domains": [
+        "高难知识",
+        "跨学科推理",
+        "图像理解"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "1,000 questions；部分图像题；LLM judge",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "评测包含高难问答集",
+        "benchmark_maxing_vulnerability": "medium",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "需核实题库公开、私有和更新策略；先不认定污染",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_mmmu_pro",
+      "name": "AA MMMU-Pro",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+      "capability_domains": [
+        "多模态学科推理",
+        "图表/图片理解"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "约 1,730 道多选题，10 个选项",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "公开学术基准",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "固定的公开学术题库具有训练污染和刷榜可能性",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_gdpval",
+      "name": "AA GDPval",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "capability_domains": [
+        "职业知识工作",
+        "文档/表格/演示交付"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "220 tasks、44 occupations；独立评测，不是 GDP.pdf",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_analyst_agent",
+      "name": "AA Analyst Agent",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/aa-analyst-agent",
+      "capability_domains": [
+        "数据分析",
+        "Python工具",
+        "图表与报告"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "80 tasks、14 domains、5 repeats；数值预检+LLM judge",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_briefcase",
+      "name": "AA Briefcase",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "capability_domains": [
+        "长上下文办公",
+        "多文件工作",
+        "多阶段交付"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "91 tasks、4 scenarios；当前每任务一次运行",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_cyber",
+      "name": "AA Cyber Index",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "capability_domains": [
+        "防御性网络安全",
+        "安全检测与响应"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "三个安全评测组成独立指数",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_gdp_pdf",
+      "name": "AA GDP.pdf",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "capability_domains": [
+        "长PDF理解",
+        "文档研究",
+        "证据提取"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "100 tasks、10 domains、5 repeats；LLM rubric all-pass",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_terminalbench_science",
+      "name": "AA Terminal-Bench-Science 0.1",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/terminal-bench-science",
+      "capability_domains": [
+        "科学计算Agent",
+        "终端工具",
+        "科研工作流"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "70 tasks、5 domains、3 repeats；测试验证",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_critpt_v2",
+      "name": "AA CritPt v2 Hard",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "capability_domains": [
+        "物理推理",
+        "科学定量推理"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "40 tasks、5 repeats；官方评分",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_omniscience_accuracy",
+      "name": "AA-Omniscience Accuracy",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/omniscience",
+      "capability_domains": [
+        "专业知识",
+        "事实准确性"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "3,000 questions、6 domains；私有题库",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "aa_omniscience_nonhallucination",
+      "name": "AA-Omniscience Non-Hallucination",
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/evaluations/omniscience",
+      "capability_domains": [
+        "事实可靠性",
+        "避免编造"
+      ],
+      "evaluation_type": "task_benchmark",
+      "method_summary": "1 - hallucination rate；与 Accuracy 分开看",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "artificial_analysis",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_code_webdev_frontend",
+      "name": "Arena Code-WebDev Frontend",
+      "source": "Arena",
+      "source_url": "https://arena.ai/leaderboard/code/webdev/frontend",
+      "capability_domains": [
+        "前端页面生成",
+        "视觉布局",
+        "交互体验"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "独立 Elo 子榜；人类 pairwise 偏好",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_code_webdev",
+      "stats": {
+        "votes": 829216,
+        "models": 152
+      },
+      "limitations": [
+        "完整原始分尚未导入",
+        "与 Frontend/其他技术切片存在重叠"
+      ],
+      "robustness_audit": {
+        "exposure": "动态用户提交任务",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "elevated",
+        "contamination_evidence": "not_established",
+        "rationale": "偏好型众包 Elo；真实比较可能受隐藏版本试验及选择性上榜影响",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_code_webdev_fullstack",
+      "name": "Arena Code-WebDev Fullstack",
+      "source": "Arena",
+      "source_url": "https://arena.ai/leaderboard/code/webdev/fullstack",
+      "capability_domains": [
+        "全栈Web应用",
+        "前后端联动",
+        "应用完成度"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "独立 Elo 子榜；人类 pairwise 偏好",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_code_webdev",
+      "stats": {
+        "votes": 115229,
+        "models": 87
+      },
+      "limitations": [
+        "完整原始分尚未导入",
+        "与 Frontend/其他技术切片存在重叠"
+      ],
+      "robustness_audit": {
+        "exposure": "动态用户提交任务",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "elevated",
+        "contamination_evidence": "not_established",
+        "rationale": "偏好型众包 Elo；真实比较可能受隐藏版本试验及选择性上榜影响",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_code_webdev_html",
+      "name": "Arena Code-WebDev HTML",
+      "source": "Arena",
+      "source_url": "https://arena.ai/leaderboard/code/webdev/html",
+      "capability_domains": [
+        "HTML/CSS/JS页面生成",
+        "视觉与交互"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "独立 Elo 子榜；人类 pairwise 偏好",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_code_webdev",
+      "stats": {
+        "votes": 201419,
+        "models": 151
+      },
+      "limitations": [
+        "完整原始分尚未导入",
+        "与 Frontend/其他技术切片存在重叠"
+      ],
+      "robustness_audit": {
+        "exposure": "动态用户提交任务",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "elevated",
+        "contamination_evidence": "not_established",
+        "rationale": "偏好型众包 Elo；真实比较可能受隐藏版本试验及选择性上榜影响",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "arena_code_webdev_react",
+      "name": "Arena Code-WebDev React",
+      "source": "Arena",
+      "source_url": "https://arena.ai/leaderboard/code/webdev/react",
+      "capability_domains": [
+        "React组件与应用",
+        "状态与交互"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "独立 Elo 子榜；人类 pairwise 偏好",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_code_webdev",
+      "stats": {
+        "votes": 626082,
+        "models": 136
+      },
+      "limitations": [
+        "完整原始分尚未导入",
+        "与 Frontend/其他技术切片存在重叠"
+      ],
+      "robustness_audit": {
+        "exposure": "动态用户提交任务",
+        "benchmark_maxing_vulnerability": "reduced",
+        "selective_submission_risk": "elevated",
+        "contamination_evidence": "not_established",
+        "rationale": "偏好型众包 Elo；真实比较可能受隐藏版本试验及选择性上榜影响",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_software_engineering",
+      "name": "Software Engineering ECI",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "软件工程",
+        "长程编码Agent",
+        "终端工具使用"
+      ],
+      "evaluation_type": "irt_domain_composite",
+      "method_summary": "12 个组成基准；当前页面约 106 个模型结果",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": {
+        "component_benchmarks": 12,
+        "page_results": 106
+      },
+      "limitations": [
+        "组成项质量与任务类型异质",
+        "与 General ECI 共享部分底层分数，不能重复计权"
+      ],
+      "component_benchmarks": [
+        "eci_mirrorcode",
+        "eci_frontierswe_v2",
+        "eci_terminal_bench_2",
+        "eci_aider_polyglot",
+        "eci_gso_bench",
+        "eci_weirdml",
+        "eci_weirdml_v3",
+        "eci_cybench",
+        "eci_exploitbench",
+        "eci_posttrainbench",
+        "eci_frontiercode_v1",
+        "eci_surface_evolver"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_cyber",
+      "name": "Cyber ECI",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "网络安全Agent",
+        "漏洞分析",
+        "安全检测与响应"
+      ],
+      "evaluation_type": "domain_composite",
+      "method_summary": "34 个独立网络安全基准，不属于 General ECI 的 58 项",
+      "trust_grade": "B+",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "component_benchmarks": 34
+      },
+      "limitations": [
+        "安全专项，不能代表通用编码或 Agent"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_math",
+      "name": "Math ECI",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "数学推理",
+        "形式化/高难问题"
+      ],
+      "evaluation_type": "irt_domain_composite",
+      "method_summary": "从通用 ECI 基准中筛选数学相关项目重新拟合",
+      "trust_grade": "B+",
+      "priority": "support",
+      "data_status": "metadata_only",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [
+        "辅助推理参照，不是 Agent/代码主目标"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_mirrorcode",
+      "name": "MirrorCode",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "程序理解",
+        "黑盒复刻",
+        "长程工程"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "30 tasks、15 programs、3 runs；约 10B tokens/7 days",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_frontierswe_v2",
+      "name": "FrontierSWE v2",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "长程仓库级工程",
+        "跨文件修改",
+        "任务规划"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "34 tasks；单任务约 20 小时；5 runs",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_terminal_bench_2",
+      "name": "Terminal-Bench 2.0",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "CLI任务",
+        "终端工具使用",
+        "环境操作"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "容器化终端任务、测试验证；模型与 Agent harness 组合",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "metadata_only",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_aider_polyglot",
+      "name": "Aider Polyglot",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "多语言编码",
+        "短任务实现与修复",
+        "单元测试"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "225 tasks、6 languages、2 attempts；unit tests",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "metadata_only",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "公开固定题集",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "公开测试容易被长期定向优化；风险不等于污染已证实",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_gso_bench",
+      "name": "GSO-Bench",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "性能优化",
+        "代码重构",
+        "运行时优化"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "10 个开源仓库；OpenHands Agent；测试验证",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_weirdml_v3",
+      "name": "WeirdML v3",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "Agentic ML工程",
+        "陌生数据探索",
+        "数据分析"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "11 个 Agentic ML/Data tasks",
+      "trust_grade": "B",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_weirdml_v2",
+      "name": "WeirdML v2",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "ML工程",
+        "模型训练代码",
+        "陌生代码理解"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "非 Agentic ML 工程任务；Epoch 标记 Verified",
+      "trust_grade": "B+",
+      "priority": "support",
+      "data_status": "metadata_only",
+      "review_verdict": "Verified",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_weirdml",
+      "name": "WeirdML",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "ML工程",
+        "模型训练代码",
+        "陌生代码理解"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "官方快照名称为 WeirdML；与旧目录 WeirdML v2 的版本对应关系未核实",
+      "trust_grade": "B+",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [
+        "未核实与 WeirdML v2 等价，不继承其 Verified 审查结论"
+      ],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_cybench",
+      "name": "Cybench",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "网络安全CTF",
+        "安全工具使用",
+        "漏洞分析"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "CTF 风格安全任务；专项 Agent 能力",
+      "trust_grade": "B",
+      "priority": "support",
+      "data_status": "metadata_only",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_exploitbench",
+      "name": "ExploitBench v0.1",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "漏洞利用链",
+        "安全工程",
+        "代码执行"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "41 vulnerabilities / 16 CVEs / 5 levels；Epoch 标记 Verified",
+      "trust_grade": "A-",
+      "priority": "support",
+      "data_status": "metadata_only",
+      "review_verdict": "Verified",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_posttrainbench",
+      "name": "PostTrainBench v1.1",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "模型后训练研究",
+        "实验设计",
+        "训练代码"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "AI R&D / post-training tasks；Epoch 标记 Verified",
+      "trust_grade": "B",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": "Verified",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_frontiercode_v1",
+      "name": "FrontierCode 1.1",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "代码生成",
+        "软件工程"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "Epoch 标记 Not enough info；与 AA FrontierCode 2.0 不同",
+      "trust_grade": "C",
+      "priority": "watch",
+      "data_status": "scored_in_db",
+      "review_verdict": "Not enough info",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_surface_evolver",
+      "name": "Surface Evolver Bench",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "几何模拟",
+        "科学计算",
+        "曲面优化"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "16 tasks、单次运行；Epoch 标记 Not enough info；非艺术 3D 建模",
+      "trust_grade": "C",
+      "priority": "watch",
+      "data_status": "scored_in_db",
+      "review_verdict": "Not enough info",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "also_in_indices": [
+        "eci_software_engineering"
+      ],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_apex_agents",
+      "name": "APEX-Agents",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "专业工作Agent",
+        "跨应用工作流",
+        "金融/咨询/法律"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "480 tasks、33 worlds、3 domains；人类任务约 1.8h；LLM rubric",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_osworld_2",
+      "name": "OSWorld 2.0",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "桌面GUI控制",
+        "浏览器与应用操作",
+        "电脑使用Agent"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "108 tasks、27 checkpoints；人类任务约 1.6h；最多 500 steps",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_metr_time_horizons",
+      "name": "METR Time Horizons",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "长程自主性",
+        "软件/ML研发任务",
+        "任务时间跨度"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "按 50% success 估计任务时间跨度，不是普通 pass rate",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "metadata_only",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_gdpval",
+      "name": "GDPval",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "专业知识工作",
+        "文档/表格/演示交付",
+        "职业任务"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "44 occupations；盲测专家比较专业工作产物",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "metadata_only",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_deepresearchbench",
+      "name": "DeepResearchBench",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "网页研究",
+        "证据检索与整合",
+        "研究报告"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "91 tasks、8 categories、有限工具动作预算",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_cl_bench",
+      "name": "CL-bench",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "上下文学习",
+        "长上下文信息整合",
+        "多文件知识"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "1,899 tasks、31,607 rubrics",
+      "trust_grade": "A-",
+      "priority": "core",
+      "data_status": "metadata_only",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_cl_bench_life",
+      "name": "CL-bench Life",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "真实情境记忆",
+        "时序信息整合",
+        "复杂上下文"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "405 tasks、5,348 rubrics",
+      "trust_grade": "B+",
+      "priority": "core",
+      "data_status": "metadata_only",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_remote_labor",
+      "name": "Remote Labor Index",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "真实远程工作",
+        "编程/设计/数据/视频等专业任务"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "240 projects、23 domains、6,000+ professional hours；Epoch 标记 Not enough info",
+      "trust_grade": "C",
+      "priority": "watch",
+      "data_status": "scored_in_db",
+      "review_verdict": "Not enough info",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_frontiermath_t4",
+      "name": "FrontierMath Tier 4 v2",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "研究级数学推理",
+        "多步骤定量问题"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "43 道高难数学任务",
+      "trust_grade": "B+",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_gpqa_diamond",
+      "name": "GPQA Diamond",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "研究生级科学知识",
+        "科学推理"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "198 道专家级科学问题",
+      "trust_grade": "B+",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "公开固定题集",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "公开题目或同义改写训练可能抬高绝对分",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_agent_company",
+      "name": "The Agent Company",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "企业模拟Agent",
+        "办公与软件任务",
+        "多步骤工具使用"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "模拟公司任务；模型覆盖较旧，时效性不足",
+      "trust_grade": "C+",
+      "priority": "watch",
+      "data_status": "watchlist_metadata_only",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_furniture_assembly",
+      "name": "Furniture Assembly Benchmark",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "视觉空间推理",
+        "步骤规划",
+        "图像理解"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "3 个 IKEA 产品装配任务；不是 3D 创作",
+      "trust_grade": "C+",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "待核实",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "缺少明确训练泄漏或针对性优化证据；需核查任务公开程度与评测策略",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "eci_arc_agi_2",
+      "name": "ARC-AGI-2",
+      "source": "Epoch AI",
+      "source_url": "https://epoch.ai/eci",
+      "capability_domains": [
+        "抽象视觉推理",
+        "规则归纳",
+        "泛化"
+      ],
+      "evaluation_type": "external_benchmark",
+      "method_summary": "辅助认知推理参照，不是代码或工具使用",
+      "trust_grade": "B+",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": "not_publicly_reviewed",
+      "metric_direction": "higher_is_better",
+      "parent_index": "epoch_eci",
+      "stats": null,
+      "limitations": [],
+      "robustness_audit": {
+        "exposure": "公开基准",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "公开题型与固定评分可引发测评针对性适配",
+        "note": "风险评估不是作弊指控；缺少模型训练/调参记录时不得宣布已污染"
+      }
+    },
+    {
+      "bench_id": "shishan_task_weighted",
+      "name": "Shishan historical difficulty-weighted tasks (proposed)",
+      "source": "Shishan GP + Project-derived scoring",
+      "source_url": "https://shishan.hellomeng.com/topics/",
+      "capability_domains": [
+        "遗留项目Debug",
+        "并发与状态机",
+        "跨模块一致性",
+        "版本管理与数据隔离"
+      ],
+      "evaluation_type": "item_level_weighted_history",
+      "method_summary": "25 题（22 题有尝试统计）；用段位先验平滑题目验证成功率、按题赋权，汇总精确模型版本在每题的历史 session 表现",
+      "trust_grade": "C（仅可作探索性参考，待原始逐模型记录）",
+      "priority": "support",
+      "data_status": "metadata_only",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "stats": {
+        "tasks": 25,
+        "observed_tasks": 22,
+        "validations": 888,
+        "successful_validations": 400
+      },
+      "limitations": [
+        "缺少可核验的模型×题目×场次原始结果，目前不能计算模型分数",
+        "公开题面与重复接触有 benchmark-maxing 风险",
+        "分层赛制导致题目分配不是随机的，不能据单一百分比分数宣称模型更强"
+      ],
+      "robustness_audit": {
+        "exposure": "题面公开/反复使用",
+        "benchmark_maxing_vulnerability": "elevated",
+        "selective_submission_risk": "medium",
+        "contamination_evidence": "not_established",
+        "rationale": "固定公开题目+重复挑战；未证实训练污染/专门刷题",
+        "note": "单题验证成功率并非独立模型成功概率，权重仅为先验近似"
+      }
+    },
+    {
+      "bench_id": "arena_of_bias_modeling",
+      "name": "Arena of Bias 三维建模",
+      "source": "Community",
+      "source_url": "https://arenaofbias.icu/",
+      "capability_domains": [
+        "3D建模偏好",
+        "文学创作偏好",
+        "静态网页偏好"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "双盲众包 Bradley-Terry 分区榜（建模/三维作品）",
+      "trust_grade": "B-",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_of_bias",
+      "stats": null,
+      "limitations": [
+        "样本量偏小，部分条目 provisional"
+      ],
+      "subboards": [
+        "3D 建模",
+        "文学创作",
+        "静态网页"
+      ],
+      "robustness_audit": {
+        "exposure": "公开实投",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "社区双盲投票榜单，缺少训练污染或选择性提交的实证",
+        "note": "偏好测量，不代表代码正确率；分区与原总榜同源"
+      }
+    },
+    {
+      "bench_id": "arena_of_bias_literature",
+      "name": "Arena of Bias 文学写作",
+      "source": "Community",
+      "source_url": "https://arenaofbias.icu/",
+      "capability_domains": [
+        "3D建模偏好",
+        "文学创作偏好",
+        "静态网页偏好"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "双盲众包 Bradley-Terry 分区榜（写作/文学）",
+      "trust_grade": "B-",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_of_bias",
+      "stats": null,
+      "limitations": [
+        "偏好投票，非客观质量分"
+      ],
+      "subboards": [
+        "3D 建模",
+        "文学创作",
+        "静态网页"
+      ],
+      "robustness_audit": {
+        "exposure": "公开实投",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "社区双盲投票榜单，缺少训练污染或选择性提交的实证",
+        "note": "偏好测量，不代表代码正确率；分区与原总榜同源"
+      }
+    },
+    {
+      "bench_id": "arena_of_bias_webdesign",
+      "name": "Arena of Bias 静态网页",
+      "source": "Community",
+      "source_url": "https://arenaofbias.icu/",
+      "capability_domains": [
+        "3D建模偏好",
+        "文学创作偏好",
+        "静态网页偏好"
+      ],
+      "evaluation_type": "pairwise_preference",
+      "method_summary": "双盲众包 Bradley-Terry 分区榜（静态网页设计）",
+      "trust_grade": "B-",
+      "priority": "support",
+      "data_status": "scored_in_db",
+      "review_verdict": null,
+      "metric_direction": "higher_is_better",
+      "parent_index": "arena_of_bias",
+      "stats": null,
+      "limitations": [
+        "样本量偏小，部分条目 provisional"
+      ],
+      "subboards": [
+        "3D 建模",
+        "文学创作",
+        "静态网页"
+      ],
+      "robustness_audit": {
+        "exposure": "公开实投",
+        "benchmark_maxing_vulnerability": "unassessed",
+        "selective_submission_risk": "unknown",
+        "contamination_evidence": "not_established",
+        "rationale": "社区双盲投票榜单，缺少训练污染或选择性提交的实证",
+        "note": "偏好测量，不代表代码正确率；分区与原总榜同源"
+      }
+    },
+    {
+      "bench_id": "osworld_21_full",
+      "name": "OSWorld 2.1 full",
+      "source": "XLANG Lab",
+      "source_url": "https://osworld-v2.xlang.ai/",
+      "capability_domains": [
+        "桌面GUI控制",
+        "长程电脑操作"
+      ],
+      "evaluation_type": "computer_use",
+      "method_summary": "官方v2.1 full Partial Score；500steps；不混合full/offline或Binary Accuracy",
+      "trust_grade": "B+",
+      "priority": "reference",
+      "data_status": "scored_in_db",
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "limitations": [
+        "目标模型覆盖不足",
+        "选最高配置，Agent/harness差异保留",
+        "DataLearner部分新模型为厂商自报或offline，未直接混入"
+      ]
+    },
+    {
+      "bench_id": "osworld_21_offline",
+      "name": "OSWorld 2.1 offline",
+      "source": "XLANG Lab",
+      "source_url": "https://osworld-v2.xlang.ai/",
+      "capability_domains": [
+        "桌面GUI控制",
+        "长程电脑操作"
+      ],
+      "evaluation_type": "computer_use",
+      "method_summary": "官方v2.1 offline Partial Score；500steps；不混合full/offline或Binary Accuracy",
+      "trust_grade": "B+",
+      "priority": "reference",
+      "data_status": "scored_in_db",
+      "metric_direction": "higher_is_better",
+      "parent_index": null,
+      "limitations": [
+        "目标模型覆盖不足",
+        "选最高配置，Agent/harness差异保留",
+        "DataLearner部分新模型为厂商自报或offline，未直接混入"
+      ]
     }
   ]
 }
