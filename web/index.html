@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AI 模型性能追踪看板</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --accent: #22c55e;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header h1 { font-size: 20px; font-weight: 700; color: var(--text); }
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    select, input {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .table-container {
+      overflow-x: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #182234;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    th:hover { color: var(--primary); }
+    tr:hover { background: #243247; }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-flagship { background: rgba(56, 189, 248, 0.2); color: var(--primary); }
+    .badge-sub { background: rgba(148, 163, 184, 0.2); color: var(--text-muted); }
+    .badge-source { background: rgba(34, 197, 94, 0.15); color: var(--accent); }
+    .score { font-family: monospace; font-weight: 700; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>AI 模型性能追踪看板（示例数据）</h1>
+    <div id="meta-info" style="font-size: 12px; color: var(--text-muted);">加载中...</div>
+  </div>
+
+  <div class="filters">
+    <select id="filter-bench">
+      <option value="">全部榜单</option>
+    </select>
+    <select id="filter-category">
+      <option value="">全部能力领域</option>
+    </select>
+    <select id="filter-vendor">
+      <option value="">全部厂商</option>
+    </select>
+    <select id="filter-tier">
+      <option value="">全部定位</option>
+      <option value="旗舰">旗舰</option>
+      <option value="次级">次级</option>
+    </select>
+    <input type="text" id="search-input" placeholder="搜索模型名称...">
+  </div>
+
+  <div class="table-container">
+    <table id="records-table">
+      <thead>
+        <tr>
+          <th data-sort="rank">排名</th>
+          <th data-sort="model_name">模型</th>
+          <th data-sort="vendor">厂商</th>
+          <th data-sort="tier">定位</th>
+          <th data-sort="bench_name">榜单 / 基准</th>
+          <th data-sort="category">能力领域</th>
+          <th data-sort="metric_value">得分 / 指标</th>
+          <th data-sort="thinking_effort">思考档位</th>
+          <th data-sort="cost_per_task">单任务成本</th>
+          <th data-sort="snapshot_date">快照日期</th>
+        </tr>
+      </thead>
+      <tbody id="records-body"></tbody>
+    </table>
+  </div>
+
+  <script src="../data/data.js"></script>
+  <script>
+    let dbData = null;
+    let currentSort = { field: 'rank', desc: false };
+
+    async function loadData() {
+      // 1. 本地双击 (file:// 协议) 直接读取全局数据，免受浏览器跨域策略限制
+      if (window.LEADERBOARD_DATA && window.LEADERBOARD_DATA.models) {
+        dbData = window.LEADERBOARD_DATA;
+        initFilters();
+        renderTable();
+        document.getElementById('meta-info').textContent =
+          `快照: ${dbData.meta.last_updated} | 收录模型: ${dbData.models.length} 款 | 跑分记录: ${dbData.records.length} 条`;
+        return;
+      }
+
+      // 2. 本地 HTTP 服务回退使用 fetch
+      const candidateUrls = ['../data/leaderboard.json', './data/leaderboard.json', '/data/leaderboard.json'];
+      for (const url of candidateUrls) {
+        try {
+          const resp = await fetch(url);
+          if (resp.ok) {
+            dbData = await resp.json();
+            initFilters();
+            renderTable();
+            document.getElementById('meta-info').textContent =
+              `快照: ${dbData.meta.last_updated} | 收录模型: ${dbData.models.length} 款 | 跑分记录: ${dbData.records.length} 条`;
+            return;
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('meta-info').textContent = '数据加载失败，请检查 data/leaderboard.json 或 data/data.js';
+    }
+
+    function initFilters() {
+      const benchSelect = document.getElementById('filter-bench');
+      const catSelect = document.getElementById('filter-category');
+      const vendorSelect = document.getElementById('filter-vendor');
+
+      const benches = dbData.benchmarks || [];
+      const categories = [...new Set(benches.map(b => b.category).filter(Boolean))];
+      const vendors = [...new Set(dbData.models.map(m => m.vendor).filter(Boolean))];
+
+      benches.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b.bench_id;
+        opt.textContent = b.name;
+        benchSelect.appendChild(opt);
+      });
+
+      categories.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      });
+
+      vendors.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v;
+        opt.textContent = v;
+        vendorSelect.appendChild(opt);
+      });
+
+      [benchSelect, catSelect, vendorSelect, document.getElementById('filter-tier'), document.getElementById('search-input')]
+        .forEach(el => el.addEventListener('input', renderTable));
+
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const field = th.dataset.sort;
+          if (currentSort.field === field) {
+            currentSort.desc = !currentSort.desc;
+          } else {
+            currentSort.field = field;
+            currentSort.desc = true;
+          }
+          renderTable();
+        });
+      });
+    }
+
+    function renderTable() {
+      if (!dbData) return;
+      const bFilter = document.getElementById('filter-bench').value;
+      const cFilter = document.getElementById('filter-category').value;
+      const vFilter = document.getElementById('filter-vendor').value;
+      const tFilter = document.getElementById('filter-tier').value;
+      const keyword = document.getElementById('search-input').value.toLowerCase().trim();
+
+      const benchMap = Object.fromEntries((dbData.benchmarks || []).map(b => [b.bench_id, b]));
+      const modelMap = Object.fromEntries((dbData.models || []).map(m => [m.model_id, m]));
+
+      let rows = (dbData.records || []).map(r => {
+        const bench = benchMap[r.bench_id] || {};
+        const model = modelMap[r.model_id] || {};
+        return {
+          ...r,
+          model_name: model.name || r.model_raw_name,
+          vendor: model.vendor || '其他',
+          tier: model.tier || '旗舰',
+          bench_name: bench.name || r.bench_id,
+          category: bench.category || '综合'
+        };
+      });
+
+      rows = rows.filter(r => {
+        if (bFilter && r.bench_id !== bFilter) return false;
+        if (cFilter && r.category !== cFilter) return false;
+        if (vFilter && r.vendor !== vFilter) return false;
+        if (tFilter && r.tier !== tFilter) return false;
+        if (keyword && !r.model_name.toLowerCase().includes(keyword)) return false;
+        return true;
+      });
+
+      rows.sort((a, b) => {
+        let va = a[currentSort.field];
+        let vb = b[currentSort.field];
+        if (va === undefined || va === null) va = '';
+        if (vb === undefined || vb === null) vb = '';
+        if (typeof va === 'number' && typeof vb === 'number') {
+          return currentSort.desc ? vb - va : va - vb;
+        }
+        return currentSort.desc ? String(vb).localeCompare(String(va)) : String(va).localeCompare(String(vb));
+      });
+
+      const tbody = document.getElementById('records-body');
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.rank !== null && r.rank !== undefined ? r.rank : '-'}</td>
+          <td><strong>${r.model_name}</strong></td>
+          <td>${r.vendor}</td>
+          <td><span class="badge ${r.tier === '旗舰' ? 'badge-flagship' : 'badge-sub'}">${r.tier}</span></td>
+          <td><span class="badge badge-source">${r.bench_name}</span></td>
+          <td>${r.category}</td>
+          <td class="score">${r.metric_value} <span style="font-size:11px;color:var(--text-muted);">${r.metric_name || ''}</span></td>
+          <td>${r.thinking_effort || '-'}</td>
+          <td>${r.cost_per_task !== null && r.cost_per_task !== undefined ? '$' + r.cost_per_task : '-'}</td>
+          <td>${r.snapshot_date}</td>
+        </tr>
+      `).join('');
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 工具 / 系统
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时
+*.tmp
+*.log
+
+# 本地数据库和私有资料
+/data/leaderboard.db*
+/data/raw/
+/data/analysis/
+/docs/
+/AGENTS.md
+/TODO.md
+/HAND-off.md
+/项目文档.md
+/目录.md
+/榜单来源.md
+/*.zip
