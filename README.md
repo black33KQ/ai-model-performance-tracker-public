@@ -4,6 +4,10 @@
 
 项目仍处于探索阶段。榜单选择和权重设置仍待验证。
 
+> [!IMPORTANT]
+>- 近期因为EPOCH的SWE ECI榜部分结果有些离谱（如K3.1 pro得分相比K3大幅倒吸）、Arena改版以及SWE-2.1这玩意在FrontierCode上疑似刷分，对榜单选择又产生疑虑，暂时搁置。
+>- 目前的榜单选取、权重设置也尚不合理，数据有段时间没更新，属于探索阶段的半成品，暂不建议参考。
+
 ## 使用
 
 用浏览器直接打开 [web/index.html](web/index.html)。看板通过 [data/data.js](data/data.js) 加载示例数据。
